@@ -1,0 +1,9 @@
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.mainContainer {
+    min-width: 320px !important;
+    
+}
