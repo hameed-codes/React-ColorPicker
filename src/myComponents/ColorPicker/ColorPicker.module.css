@@ -4,6 +4,17 @@
 }
 
 .mainContainer {
-    min-width: 320px !important;
-    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.preview {
+    text-shadow: 2px 2px 2px black;
+}
+
+@media (max-width: 500px) {
+    .mainContainer {
+        flex-direction: column;
+    }
 }

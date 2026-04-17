@@ -5,9 +5,9 @@ function App() {
 
     return (
         <>
-            {/* <UploadImage/> */}
+            <UploadImage/>
 
-            <ColorPicker/>
+            {/* <ColorPicker/> */}
         </>
     );  
 }
