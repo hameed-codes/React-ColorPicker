@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import demoImage from "../../assets/demoImage.png"
 import styles from "./UploadImage.module.css"
 
@@ -7,12 +7,13 @@ export default function UploadImage() {
   const [imageUrl, setImageURL] = useState(demoImage)
   const [color, setColor] = useState("#ff0000")
   const [isHovered, setIsHovered] = useState(false);
-  const [mousePos, setMousePos] = useState({x: 0, y: 0});
-  const  canvasRef = useRef(null);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const canvasRef = useRef(null);
 
   //handle Mouse Movement
   const handleMouseMove = (event) => {
-    setMousePos(prePos => ({x: event.clientX, y: event.clientY}));
+    setMousePos(prePos => ({ x: event.clientX, y: event.clientY }));
+    
   }
 
   //changing hex color to rgb
@@ -23,24 +24,48 @@ export default function UploadImage() {
     return `rgb(${r}, ${g}, ${b})`;
   };
 
+  //Image PlaceHolder
+  useEffect(() => {
+    const img = new Image();
+    img.src = demoImage;
+
+    img.onload = () => {
+      const canvas = canvasRef.current;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      const ctx = canvas.getContext('2d');
+      const ratio = rect.width / img.width;
+      const y = (rect.height - img.height * ratio) / 2;
+      ctx.drawImage(img, 0, y, img.width * ratio, img.height * ratio);
+    }
+  }, []);
+
   //upload Image
   const updateImageSrc = (event) => {
     // setImageURL(URL.createObjectURL(event.target.files[0]));
     const file = event.target.files[0];
-    if(!file) {
+    if (!file) {
       return
     }
 
     const url = URL.createObjectURL(file);
-    
+
     const img = new Image();
     img.src = url;
 
     img.onload = () => {
       const canvas = canvasRef.current;
-      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
-      canvas.getContext('2d').drawImage(img, 0, 0);
-    }
+      const rect = canvas.getBoundingClientRect(); // get CSS display size
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const ratio = Math.min(rect.width / img.width, rect.height / img.height);
+      const x = (rect.width - img.width * ratio) / 2;   // center horizontally
+      const y = (rect.height - img.height * ratio) / 2; // center vertically
+      ctx.drawImage(img, x, y, img.width * ratio, img.height * ratio); // stretch image to fit
+    };
 
   }
 
@@ -49,10 +74,10 @@ export default function UploadImage() {
     <div className={`${styles.mainContainer} container-lg border border-black border-1 rounded-4 shadow-lg`}>
       <div className={`container w-100 d-flex flex-column jutify-content-center `}>
         <h3>Image</h3>
-        <div className={styles.imageDiv} onMouseEnter={()=> setIsHovered(true)} onMouseLeave={()=> setIsHovered(false)} onMouseMove={handleMouseMove}>
+        <div className={styles.imageDiv} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} onMouseMove={handleMouseMove}>
           {/* <img src={imageUrl} alt="" /> */}
           <canvas ref={canvasRef} ></canvas>
-          {isHovered && <p style={{position:'fixed', left:mousePos.x+15, top:mousePos.y+15, backgroundColor:'white', pointerEvents:'none' }}>Color Picker activated</p>}
+          {isHovered && <p style={{ position: 'fixed', left: mousePos.x + 15, top: mousePos.y + 15, backgroundColor: 'white', pointerEvents: 'none' }}>Color Picker activated</p>}
         </div>
         <input className={`btn btn-warning my-2`} type="file" onChange={updateImageSrc} />
       </div>

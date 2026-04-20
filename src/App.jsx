@@ -5,6 +5,10 @@ function App() {
 
     return (
         <>
+
+            {/* <a href="UploadImage">UploadImage</a>
+            <a href="ColorPicker">Picker</a> */}
+
             <UploadImage/>
 
             {/* <ColorPicker/> */}
