@@ -10,4 +10,15 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-direction: column;
+    background: linear-gradient(to right,
+            #ff6b6b 0%, #ff6b6b 20%,
+            #4ecdc4 20%, #4ecdc4 40%,
+            #ffe66d 40%, #ffe66d 60%,
+            #1a535c 60%, #1a535c 80%,
+            #ff9f1c 80%, #ff9f1c 100%);
+}
+
+.anchorTag {
+    cursor: pointer;
 }

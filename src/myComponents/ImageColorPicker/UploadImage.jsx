@@ -9,12 +9,67 @@ export default function UploadImage() {
   const [isHovered, setIsHovered] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const canvasRef = useRef(null);
+  const magnifierRef = useRef(null);
 
   //handle Mouse Movement
   const handleMouseMove = (event) => {
-    setMousePos(prePos => ({ x: event.clientX, y: event.clientY }));
-    
+    setMousePos({ x: event.clientX, y: event.clientY });
+
+    const canvas = canvasRef.current;
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const x = (event.clientX - rect.left) * scaleX;
+    const y = (event.clientY - rect.top) * scaleY;
+
+    const pixel = canvas.getContext('2d').getImageData(x, y, 1, 1).data;
+    const hex = `#${pixel[0].toString(16).padStart(2, '0')}${pixel[1].toString(16).padStart(2, '0')}${pixel[2].toString(16).padStart(2, '0')}`;
+    // setColor(hex);
+
+    const magnifier = magnifierRef.current;
+    const mCtx = magnifier.getContext('2d');
+
+    mCtx.clearRect(0, 0, 100, 100);
+
+    // draw a zoomed portion of the main canvas onto the magnifier
+    mCtx.drawImage(
+      canvas,       // source
+      x - 10, y - 10, 20, 20,   // grab 20x20 pixels around cursor from main canvas
+      0, 0, 100, 100             // stretch it to fill the 100x100 magnifier
+    );
+
+    // draw crosshair
+    mCtx.strokeStyle = 'white';
+    mCtx.lineWidth = 1;
+
+    // horizontal line
+    mCtx.beginPath();
+    mCtx.moveTo(0, 50);
+    mCtx.lineTo(100, 50);
+    mCtx.stroke();
+
+    // vertical line
+    mCtx.beginPath();
+    mCtx.moveTo(50, 0);
+    mCtx.lineTo(50, 100);
+    mCtx.stroke();
+
   }
+
+  //pickColor from Image
+  function pickColor(e) {
+    const canvas = canvasRef.current;
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const x = (e.clientX - rect.left) * scaleX;
+    const y = (e.clientY - rect.top) * scaleY;
+
+    const pixel = canvas.getContext('2d').getImageData(x, y, 1, 1).data;
+    const hex = `#${pixel[0].toString(16).padStart(2, '0')}${pixel[1].toString(16).padStart(2, '0')}${pixel[2].toString(16).padStart(2, '0')}`;
+    setColor(hex);
+
+  };
 
   //changing hex color to rgb
   const hexToRgb = (hex) => {
@@ -71,13 +126,24 @@ export default function UploadImage() {
 
   return (
 
-    <div className={`${styles.mainContainer} container-lg border border-black border-1 rounded-4 shadow-lg`}>
+    <div className={`${styles.mainContainer} container-lg border border-1 rounded-4 shadow-lg`}>
       <div className={`container w-100 d-flex flex-column jutify-content-center `}>
         <h3>Image</h3>
-        <div className={styles.imageDiv} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} onMouseMove={handleMouseMove}>
-          {/* <img src={imageUrl} alt="" /> */}
-          <canvas ref={canvasRef} ></canvas>
-          {isHovered && <p style={{ position: 'fixed', left: mousePos.x + 15, top: mousePos.y + 15, backgroundColor: 'white', pointerEvents: 'none' }}>Color Picker activated</p>}
+        <div className={styles.imageDiv} >
+          <canvas ref={canvasRef} onClick={pickColor} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} onMouseMove={handleMouseMove} ></canvas>
+          {isHovered && <canvas
+            ref={magnifierRef}
+            width={100}
+            height={100}
+            style={{
+              position: 'fixed',
+              left: mousePos.x + 15,
+              top: mousePos.y + 15,
+              pointerEvents: 'none',
+              borderRadius: '50%',
+              border: '2px solid white',
+            }}
+          />}
         </div>
         <input className={`btn btn-warning my-2`} type="file" onChange={updateImageSrc} />
       </div>

@@ -1,19 +1,24 @@
 import UploadImage from "./myComponents/ImageColorPicker/UploadImage";
 import ColorPicker from "./myComponents/ColorPicker/ColorPicker";
+import { useState } from "react";
 
 function App() {
 
+    const [active, setActive] = useState("imageUploader");
+
     return (
         <>
+            <div>
+                <a className="anchorTag" onClick={() => setActive("imageUploader")}>Pick Color form Image</a>
+                <a className="anchorTag" onClick={() => setActive("colorPicker")}>Pick a Color</a>
+            </div>
 
-            {/* <a href="UploadImage">UploadImage</a>
-            <a href="ColorPicker">Picker</a> */}
+            {active === "imageUploader" && <UploadImage />}
+            {active === "colorPicker" && <ColorPicker />}
 
-            <UploadImage/>
 
-            {/* <ColorPicker/> */}
         </>
-    );  
+    );
 }
 
 export default App
