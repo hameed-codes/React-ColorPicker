@@ -8,13 +8,20 @@ function App() {
 
     return (
         <>
-            <div>
+            {/* <div>
                 <a className="anchorTag" onClick={() => setActive("imageUploader")}>Pick Color form Image</a>
                 <a className="anchorTag" onClick={() => setActive("colorPicker")}>Pick a Color</a>
             </div>
 
             {active === "imageUploader" && <UploadImage />}
-            {active === "colorPicker" && <ColorPicker />}
+            {active === "colorPicker" && <ColorPicker />} */}
+            {/* <UploadImage/>
+            <UploadImage/>
+            <UploadImage/>
+            <UploadImage/>
+            <UploadImage/>
+            <UploadImage/> */}
+
 
 
         </>
