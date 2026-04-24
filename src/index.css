@@ -9,8 +9,8 @@
     height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: center;
-    flex-direction: column;
+    /* align-items: center;
+    flex-direction: column; */
     background:
         linear-gradient(to top, white 15%, transparent 100%),
         linear-gradient(to right,

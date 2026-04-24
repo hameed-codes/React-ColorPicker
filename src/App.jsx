@@ -1,3 +1,4 @@
+import NavBar from "./myComponents/NavBar/NavBar";
 import UploadImage from "./myComponents/ImageColorPicker/UploadImage";
 import ColorPicker from "./myComponents/ColorPicker/ColorPicker";
 import { useState } from "react";
@@ -8,6 +9,7 @@ function App() {
 
     return (
         <>
+            <NavBar/>
             {/* <div>
                 <a className="anchorTag" onClick={() => setActive("imageUploader")}>Pick Color form Image</a>
                 <a className="anchorTag" onClick={() => setActive("colorPicker")}>Pick a Color</a>
