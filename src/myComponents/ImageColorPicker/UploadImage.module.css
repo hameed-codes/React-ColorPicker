@@ -8,7 +8,8 @@
     /* align-items: center; */
     /* -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px); */
-    background-color: white
+    background-color: white;
+    padding-top: 20px;
 }
 
 .imageDiv canvas {

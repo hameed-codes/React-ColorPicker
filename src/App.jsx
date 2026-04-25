@@ -7,24 +7,21 @@ function App() {
 
     const [active, setActive] = useState("imageUploader");
 
+    function handleActiveComponent(component) {
+        setActive(component);
+    }
+
     return (
         <>
             <NavBar/>
-            {/* <div>
-                <a className="anchorTag" onClick={() => setActive("imageUploader")}>Pick Color form Image</a>
-                <a className="anchorTag" onClick={() => setActive("colorPicker")}>Pick a Color</a>
+            
+            <div className="componentSelector-div" >
+                <h3 className={`componentSelector ${active === "UploadImage" ? "activeComponent" : ""}`} onClick={()=> setActive("UploadImage")}>Pick Color from Image</h3>
+                <h3 className={`componentSelector ${active === "ColorPicker"? "activeComponent" : ""}`} onClick={()=> setActive("ColorPicker")} >Simple Color Generater</h3>
             </div>
 
-            {active === "imageUploader" && <UploadImage />}
-            {active === "colorPicker" && <ColorPicker />} */}
-            {/* <UploadImage/>
-            <UploadImage/>
-            <UploadImage/>
-            <UploadImage/>
-            <UploadImage/>
-            <UploadImage/> */}
-
-
+            {active === "UploadImage" && <UploadImage/>}
+            {active === "ColorPicker" && <ColorPicker/>}
 
         </>
     );

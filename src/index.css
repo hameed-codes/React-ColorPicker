@@ -2,15 +2,16 @@
     margin: 0;
     box-sizing: border-box;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-}
+} 
 
 #root {
     width: 100vw;
     height: 100vh;
     display: flex;
-    justify-content: center;
-    /* align-items: center;
-    flex-direction: column; */
+    /* justify-content: center; */
+    align-items: center;
+    flex-direction: column;
+    gap: 2rem;
     background:
         linear-gradient(to top, white 15%, transparent 100%),
         linear-gradient(to right,
@@ -39,6 +40,33 @@
 
 }
 
-    .anchorTag {
-        cursor: pointer;
+.componentSelector-div {
+    width: 60%;
+    margin-top: 20px;
+    /* border: 1px solid white; */
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.componentSelector {
+    color: gray;
+    cursor: pointer;
+}
+
+.componentSelector:hover {
+    text-decoration: underline;
+}
+
+.activeComponent {
+    color: black;
+}
+
+
+@media (max-width:500px) {
+    .componentSelector-div {
+        width: 100%;
+        flex-direction: column;
+        justify-content: center;
     }
+}
