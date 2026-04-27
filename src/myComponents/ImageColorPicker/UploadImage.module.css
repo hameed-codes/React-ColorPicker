@@ -2,6 +2,7 @@
     margin: 0;
     box-sizing: border-box;
 }
+
 .mainContainer {
     display: flex;
     justify-content: center;
@@ -26,5 +27,9 @@
 @media (max-width: 500px) {
     .mainContainer {
         flex-direction: column;
+    }
+
+    .imageDiv canvas {
+        height: 220px;
     }
 }

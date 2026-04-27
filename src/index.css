@@ -63,7 +63,7 @@
 }
 
 
-@media (max-width:500px) {
+@media (max-width:768px) {
     .componentSelector-div {
         width: 100%;
         flex-direction: column;

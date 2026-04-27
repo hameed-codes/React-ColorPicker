@@ -35,7 +35,7 @@ export default function UploadImage() {
     mCtx.drawImage(
       canvas,       // source
       x - 10, y - 10, 20, 20,   // grab 20x20 pixels around cursor from main canvas
-      0, 0, 100, 100             // stretch it to fill the 100x100 magnifier
+      0, 0, 60, 60             // stretch it to fill the 100x100 magnifier
     );
 
     // draw crosshair
@@ -44,14 +44,14 @@ export default function UploadImage() {
 
     // horizontal line
     mCtx.beginPath();
-    mCtx.moveTo(0, 50);
-    mCtx.lineTo(100, 50);
+    mCtx.moveTo(0, 30);
+    mCtx.lineTo(60, 30);
     mCtx.stroke();
 
     // vertical line
     mCtx.beginPath();
-    mCtx.moveTo(50, 0);
-    mCtx.lineTo(50, 100);
+    mCtx.moveTo(30, 0);
+    mCtx.lineTo(30, 60);
     mCtx.stroke();
 
   }
@@ -133,8 +133,8 @@ export default function UploadImage() {
           <canvas ref={canvasRef} onClick={pickColor} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} onMouseMove={handleMouseMove} ></canvas>
           {isHovered && <canvas
             ref={magnifierRef}
-            width={100}
-            height={100}
+            width={60}
+            height={60}
             style={{
               position: 'fixed',
               left: mousePos.x + 15,
@@ -142,6 +142,8 @@ export default function UploadImage() {
               pointerEvents: 'none',
               borderRadius: '50%',
               border: '2px solid white',
+              width: '80px',
+              height: '80px'
             }}
           />}
         </div>

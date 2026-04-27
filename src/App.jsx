@@ -5,7 +5,7 @@ import { useState } from "react";
 
 function App() {
 
-    const [active, setActive] = useState("imageUploader");
+    const [active, setActive] = useState("UploadImage");
 
     function handleActiveComponent(component) {
         setActive(component);

@@ -21,7 +21,7 @@ export default function ColorPicker() {
     };
 
     return (
-        <div className={`${style.mainContainer} container-lg border border-black border-1 rounded-4 shadow-lg`} >
+        <div className={`${style.mainContainer} container-lg border border-1 rounded-4 shadow-lg`} >
 
             <div className={`colorPanel container rounded-4 p-3 w-100`} >
                 <HexColorPicker className='w-100' color={color} onChange={setColor} />
