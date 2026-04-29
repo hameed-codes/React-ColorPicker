@@ -1,50 +1,93 @@
-# 🎨 Color Picker - React
+# 🎨 React Color Picker
 
-> A handy React app to pick colours from a standard input, from anywhere on your screen, or directly from an uploaded image.
+> A dual-mode color picker app built with React — pick colors from a color input, grab any color directly from your screen, or extract colors from an uploaded image.
 
-🔗 **Live Demo:** [Coming soon – add your deployment link here](https://your-live-link.com)
+**Live Demo:** [Click here](https://your-live-link.com)
 
 ![screenshot](./assets/screenshot.png)
 
 ---
 
-## ✨ Features
+## Features
 
-- **Standard colour input** – pick any colour using the built‑in colour picker and see its HEX/RGB value.
-- **Screen colour picker** – use the browser’s EyeDropper API to grab a colour from anywhere on your screen.
-- **Image colour picker** – upload a photo and click on any pixel to extract its colour.
-- **Responsive & clean UI** – works on desktop and tablet, styled with CSS Modules.
-- **Lightweight & fast** – built with Vite for instant dev startup and optimised production build.
-
----
-
-## 🛠️ Built With
-
-- [React](https://react.dev/) – UI library
-- [Vite](https://vitejs.dev/) – build tool
-- CSS Modules – scoped styling
-- [EyeDropper API](https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API) – screen colour picking
-- HTML5 Canvas – reading pixel data from uploaded images
+- Pick any color using a color input with real-time preview
+- **EyeDropper API** — grab any color directly from your screen
+- **Image Color Picker** — upload a photo and extract colors from it
+- Navbar and Component Selector for smooth navigation between modes
+- Scoped component styling using CSS Modules
+- Clean and responsive UI
 
 ---
 
-## 🚀 Getting Started
+## Built With
+
+- React 18
+- Vite
+- CSS Modules
+- Bootstrap 5
+- JavaScript (ES6+)
+- EyeDropper API (native browser API)
+
+---
+
+## Getting Started
 
 ### Prerequisites
 
-- Node.js (v18 or later)
-- npm (comes with Node)
+- Node.js v18+
+- npm
 
 ### Installation
 
 ```bash
-git clone https://github.com/your-username/color-picker-react.git
-cd color-picker-react
+git clone https://github.com/hameed-codes/react-color-picker.git
+cd react-color-picker
 npm install
+npm run dev
 ```
 
-### Running Locally
+---
 
-```bash
-npm run dev 
+## Folder Structure
+
 ```
+color-picker-react/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── myComponents/
+│   │   ├── ColorPicker/
+│   │   │   ├── ColorPicker.jsx
+│   │   │   └── ColorPicker.module.css
+│   │   ├── ImageColorPicker/
+│   │   │   ├── UploadImage.jsx
+│   │   │   └── UploadImage.module.css
+│   │   └── NavBar/
+│   │       ├── NavBar.jsx
+│   │       └── NavBar.module.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── vite.config.js
+└── package.json
+```
+
+---
+
+## What I Learned
+
+- Using the native **EyeDropper API** to sample colors from the screen
+- Handling image uploads and extracting pixel color data with Canvas API
+- Building multi-component apps with a shared Navbar
+- Scoping styles per component using CSS Modules
+- Managing multiple feature modes within a single React app
+
+---
+
+## Author
+
+**Hameed Khan**
+[GitHub](https://github.com/hameed-codes)
+[LinkedIn](https://your-linkedin-url)
+
