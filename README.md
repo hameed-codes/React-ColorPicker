@@ -4,7 +4,8 @@
 
 **Live Demo:** [Click here](https://your-live-link.com)
 
-![screenshot](./assets/screenshot.png)
+![screenshot](./src/assets/screenshots/ss_1.png)
+![screenshot](./src/assets/screenshots/ss_2.png)
 
 ---
 
@@ -88,6 +89,6 @@ color-picker-react/
 ## Author
 
 **Hameed Khan**
-[GitHub](https://github.com/hameed-codes)
-[LinkedIn](https://your-linkedin-url)
+[GitHub](https://github.com/hameed-codes) |
+[LinkedIn](https://www.linkedin.com/in/hameed-khan-86157339a)
 
