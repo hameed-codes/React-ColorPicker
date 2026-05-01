@@ -2,7 +2,7 @@
 
 > A dual-mode color picker app built with React — pick colors from a color input, grab any color directly from your screen, or extract colors from an uploaded image.
 
-**Live Demo:** [Click here](https://your-live-link.com)
+**Live Demo:** [Click here](https://react-color-picker-plum.vercel.app/)
 
 ![screenshot](./src/assets/screenshots/ss_1.png)
 ![screenshot](./src/assets/screenshots/ss_2.png)
